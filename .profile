@@ -29,5 +29,5 @@ export PATH="$HOME/bin:$PATH"
 
 export DOTNET_ROOT=$HOME/.dotnet
 export PATH=$DOTNET_ROOT:$PATH
-export QT_QPA_PLATFORMTHEME=qt6ct
+export QT_QPA_PLATFORMTHEME=qt5ct
 export GTK_THEME=Orchis-Dark

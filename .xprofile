@@ -2,4 +2,4 @@
 # ~/.xprofile — sourced by display manager before launching the session
 # X-session environment variables (not shell-login vars)
 
-export QT_QPA_PLATFORMTHEME=qt6ct
+export QT_QPA_PLATFORMTHEME=qt5ct
