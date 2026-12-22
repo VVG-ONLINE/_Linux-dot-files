@@ -1,0 +1,14 @@
+{
+  "lastChangelogVersion": "0.85.1",
+  "theme": "dark",
+  "defaultTools": [
+    "read",
+    "bash",
+    "grep",
+    "find",
+    "ls",
+    "edit",
+    "write"
+  ],
+  "defaultProjectTrust": "ask"
+}

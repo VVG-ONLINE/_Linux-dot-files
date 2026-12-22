@@ -1,0 +1,17 @@
+# --- secrets / credentials: never commit ---
+service.json
+auth.json
+*.key
+*.pem
+.git-credentials
+
+# --- noise ---
+*.bak
+*.bak-*
+node_modules/
+sessions/
+__pycache__/
+*.log
+
+# --- machine-local state (regenerated per machine, contains machine-specific paths) ---
+.pi/agent/trust.json
