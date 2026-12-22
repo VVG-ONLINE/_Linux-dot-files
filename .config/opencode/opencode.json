@@ -253,7 +253,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "http://192.168.1.6:8081/v1",
-        "apiKey": "86fd10a6f8614a7f20760d90050e8479625081a31c9775d434e3a9160d70af68"
+        "apiKey": "${POLYSTRATA_API_KEY}"
       },
       "models": {
         "inkling-2-mini-gsq-rco-iq3_s": {

@@ -35,12 +35,21 @@ check_dependencies() {
 
 fix_color_scheme() {
     local conf="$1" scheme="$2"
-    if [[ ! -f "$conf" ]]; then
+    if [[ ! -e "$conf" ]]; then
         echo "skip: $conf not found"
         return 0
     fi
-    sed -i "s|^color_scheme_path=.*|color_scheme_path=$scheme|" "$conf"
-    echo "fixed: $conf -> $scheme"
+    # If $conf is a symlink (e.g. into a dotfiles repo), edit the real
+    # target instead of letting sed -i replace the symlink with a plain file.
+    if [[ -L "$conf" ]]; then
+        local target
+        target="$(readlink -f "$conf")"
+        sed -i "s|^color_scheme_path=.*|color_scheme_path=$scheme|" "$target"
+        echo "fixed (via symlink): $conf -> $target"
+    else
+        sed -i "s|^color_scheme_path=.*|color_scheme_path=$scheme|" "$conf"
+        echo "fixed: $conf -> $scheme"
+    fi
 }
 
 # --- Main Execution ---

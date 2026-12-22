@@ -136,7 +136,7 @@
     "y740-polystrata": {
       "baseUrl": "http://192.168.1.6:8081/v1",
       "api": "openai-completions",
-      "apiKey": "86fd10a6f8614a7f20760d90050e8479625081a31c9775d434e3a9160d70af68",
+      "apiKey": "${POLYSTRATA_API_KEY}",
       "models": [
         {
           "id": "inkling-2-mini-gsq-rco-iq3_s",

@@ -6,7 +6,7 @@
 #  Interactive menu-driven tool to install and configure i3wm on
 #  Debian/Ubuntu Linux without a full desktop environment.
 #
-#  Usage:  bash _i3wm-setup-utility.sh [--check|--all|--nosteam]
+#  Usage:  bash setup-i3wm.sh [--check|--all|--nosteam]
 #
 #  Stages:
 #    Stage 1: Essential            — apps needed right after a fresh OS install

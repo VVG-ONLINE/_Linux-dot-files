@@ -1,27 +1,23 @@
 # Dotfiles Management Makefile
+#
+# Layout: dotfiles live at the repo root (.bashrc, .config/, .local/, ...).
+# We stow the repo ROOT into $HOME, ignoring everything that isn't a dotfile.
 
-.PHONY: install setup clean help
+.PHONY: help install setup clean
 
-# Default target
 help:
 	@echo "Usage:"
-	@echo "  make install  - Symlink dotfiles to your home directory (uses GNU Stow if available)"
-	@echo "  make setup    - Run bootstrap.sh to fix machine-specific paths and check dependencies"
+	@echo "  make install  - Symlink dotfiles into $$HOME (GNU Stow preferred)"
+	@echo "  make setup    - Run bootstrap.sh (verify deps + fix Qt color-scheme paths)"
 	@echo "  make clean    - Remove symlinks created by 'make install'"
 
 install:
 	@if command -v stow >/dev/null 2>&1; then \
-		echo "Using GNU Stow for installation..."; \
-		stow -t ~ . ; \
+		echo "Using GNU Stow..."; \
+		stow -t $(HOME) --dotfiles --verbose . ; \
 	else \
-		echo "GNU Stow not found. Falling back to manual symlinking..."; \
-		ln -sf $(PWD)/.bashrc $(HOME)/.bashrc; \
-		ln -sf $(PWD)/.profile $(HOME)/.profile; \
-		ln -sf $(PWD)/.xinitrc $(HOME)/.xinitrc; \
-		ln -sf $(PWD)/.xprofile $(HOME)/.xprofile; \
-		ln -sf $(PWD)/.Xresources $(HOME)/.Xresources; \
-		ln -sf $(PWD)/.config $(HOME)/.config; \
-		echo "Manual symlinking complete."; \
+		echo "GNU Stow not found. Install it first:  sudo apt install stow"; \
+		false; \
 	fi
 
 setup:
@@ -31,9 +27,8 @@ setup:
 clean:
 	@if command -v stow >/dev/null 2>&1; then \
 		echo "Using GNU Stow to remove symlinks..."; \
-		stow -D -t ~ . ; \
+		stow -D -t $(HOME) --dotfiles . ; \
 	else \
-		echo "Manual cleanup (be careful!):"; \
-		echo "rm $(HOME)/.bashrc $(HOME)/.profile $(HOME)/.xinitrc $(HOME)/.xprofile $(HOME)/.Xresources $(HOME)/.config"; \
-		echo "Manual cleanup required if stow is not used."; \
+		echo "stow not available; cannot clean automatically."; \
+		false; \
 	fi

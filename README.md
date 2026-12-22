@@ -28,9 +28,9 @@ A highly customized, portable, and secure Linux environment configuration center
 Ensure the following packages are installed on your system (see `requirements.txt` for a full list):
 *   `i3-wm`, `polybar`, `rofi`
 *   `qt5ct`, `qt6ct`
-*   `fonts-ibm-plex`, `fonts-eb-garamond`, `ttf-meslo-nerd-font-patched`
-*   `pyfiglet`
-*   `stow` (recommended)
+*   `fonts-ibm-plex`, `fonts-eb-garamond`, MesloLGS Nerd Font (AUR/manual)
+*   `python3-pyfiglet`
+*   `stow` (**required** — the installer uses GNU Stow)
 *   `git`
 
 ### Step-by-Step Setup
@@ -41,14 +41,19 @@ Ensure the following packages are installed on your system (see `requirements.tx
     cd ~/.dotfiles
     ```
 
-2.  **Run the setup:**
+2.  **Run the setup** (verifies dependencies, fixes Qt color-scheme paths):
     ```bash
     make setup
     ```
 
-3.  **Install the symlinks:**
+3.  **Install the symlinks** (run setup *before* install so path fixes apply to the repo files directly):
     ```bash
     make install
+    ```
+
+4.  **Remove symlinks** (if ever needed):
+    ```bash
+    make clean
     ```
 
 ## 📂 Directory Structure
@@ -56,6 +61,9 @@ Ensure the following packages are installed on your system (see `requirements.tx
 ```text
 .
 ├── .bashrc              # Shell environment & aliases
+├── .profile             # Login shell environment (QT_QPA_PLATFORMTHEME etc.)
+├── .Xresources          # X11 resource defaults
+├── .xinitrc / .xprofile # X session startup
 ├── .config/             # Application configurations
 │   ├── i3/              # i3wm window manager config
 │   ├── polybar/         # Status bar config & custom modules
@@ -64,10 +72,13 @@ Ensure the following packages are installed on your system (see `requirements.tx
 │   ├── qt6ct/           # Qt6 theming (Orchis-Dark)
 │   ├── rofi/            # Rofi launcher themes
 │   └── ...              # Other application configs
+├── .local/share/        # Local data (wallpapers)
+├── .pi/                 # Pi agent configuration
 ├── scripts/             # Environment management & utility scripts
-│   ├── setup-i3wm.sh    # Main i3wm setup utility
-│   └── toggle-monitor.sh # Monitor layout toggle script
-├── bootstrap.sh         # Post-clone path fixup utility
+│   ├── setup-i3wm.sh    # Main i3wm setup utility (staged installer)
+│   └── toggle-monitor.sh # Monitor layout toggle (machine-specific: DP-4/HDMI-0)
+├── .stow-local-ignore   # Excludes non-dotfiles from stowing
+├── bootstrap.sh         # Dependency check + Qt path fixup utility
 ├── Makefile             # Automation for install/setup/clean
 ├── requirements.txt     # List of system dependencies
 └── README.md            # Documentation
@@ -85,4 +96,4 @@ The Polybar configuration is modular. Custom functionality is achieved through s
 *   `powermenu.sh`: Provides a clean UI for system power actions.
 
 ## 📜 License
-[Insert License Type, e.g., MIT]
+MIT — see [LICENSE](LICENSE).
