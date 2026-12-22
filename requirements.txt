@@ -1,0 +1,21 @@
+# System Dependencies for i3wm Dotfiles
+
+## Window Manager & UI
+i3-wm
+polybar
+rofi
+
+## Theming & Qt
+qt5ct
+qt6ct
+
+## Fonts
+fonts-ibm-plex
+fonts-eb-garamond
+ttf-meslo-nerd-font-patched
+
+## Utilities
+pyfiglet
+stow
+curl
+git

@@ -1,14 +1,37 @@
 #!/usr/bin/env bash
 # ────────────────────────────────────────────────────────────────────────────
-#  bootstrap.sh — post-clone fixups for machine-specific absolute paths
+#  bootstrap.sh — post-clone fixups and dependency verification
 #
-#  qt5ct/qt6ct do not expand ~ in color_scheme_path, so the committed
-#  configs contain one user's absolute home path. Run this after deploying
-#  the dotfiles on any machine to re-point them at the current user's $HOME.
+#  1. Verifies essential tools are installed.
+#  2. Fixes machine-specific absolute paths in Qt configs.
 #
 #  Usage:  ./bootstrap.sh
 # ────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
+
+# --- Configuration ---
+REQUIRED_TOOLS=("pyfiglet" "stow" "polybar" "rofi")
+
+# --- Functions ---
+
+check_dependencies() {
+    echo "🔍 Checking dependencies..."
+    local missing=0
+    for tool in "${REQUIRED_TOOLS[@]}"; do
+        if ! command -v "$tool" >/dev/null 2>&1; then
+            echo "  [!] WARNING: '$tool' is not installed. Some features may not work."
+            missing=$((missing + 1))
+        else
+            echo "  [✓] '$tool' is installed."
+        fi
+    done
+
+    if [[ $missing -gt 0 ]]; then
+        echo "----------------------------------------------------------------"
+        echo "Please install missing tools listed above (see requirements.txt)."
+        echo "----------------------------------------------------------------"
+    fi
+}
 
 fix_color_scheme() {
     local conf="$1" scheme="$2"
@@ -20,7 +43,14 @@ fix_color_scheme() {
     echo "fixed: $conf -> $scheme"
 }
 
+# --- Main Execution ---
+
+echo "🚀 Starting bootstrap process..."
+
+check_dependencies
+
+echo "🎨 Fixing Qt color scheme paths..."
 fix_color_scheme "$HOME/.config/qt5ct/qt5ct.conf" "$HOME/.config/qt5ct/colors/orchis-dark.ini"
 fix_color_scheme "$HOME/.config/qt6ct/qt6ct.conf" "$HOME/.config/qt6ct/colors/orchis-dark.conf"
 
-echo "Done. Restart Qt apps (or log out/in) to apply."
+echo "✅ Done. Restart Qt apps (or log out/in) to apply changes."
