@@ -1,0 +1,29 @@
+# System Dependencies for i3wm Dotfiles
+#
+# Package managers differ per distro. Sections below indicate where each
+# package lives on Debian/Ubuntu. AUR names are marked where relevant.
+
+# --- Window Manager & UI (apt) ---
+i3-wm
+polybar
+rofi
+
+# --- Theming & Qt (apt) ---
+qt5ct
+qt6ct
+
+# --- Fonts ---
+# apt:
+fonts-ibm-plex
+fonts-eb-garamond
+# AUR / manual install (not in apt):
+ttf-meslo-nerd-font-patched   # or: nerd-fonts (AUR) / manual MesloLGS install
+
+# --- Utilities ---
+# apt:
+stow
+curl
+git
+python3-pyfiglet              # apt name for pyfiglet
+# or via pip:
+#   pip install --user pyfiglet

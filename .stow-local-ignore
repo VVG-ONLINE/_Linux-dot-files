@@ -1,0 +1,11 @@
+# Files/dirs at the repo root that must NOT be stowed into $HOME.
+# Patterns are regexes matched against paths relative to the package root.
+^\.git$
+^\.gitignore$
+^\.stow-local-ignore$
+^README\.md$
+^LICENSE$
+^Makefile$
+^bootstrap\.sh$
+^requirements\.txt$
+^scripts$
