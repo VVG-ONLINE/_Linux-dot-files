@@ -1,0 +1,91 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 0,
+    "modules-left": [
+        "custom/launcher",
+        "sway/workspaces"
+    ],
+    "modules-right": [
+        "custom/weather",
+        "network",
+        "cpu",
+        "memory",
+        "pulseaudio",
+        "clock",
+        "custom/clipboard",
+        "custom/power"
+    ],
+    "custom/launcher": {
+        "format": " ",
+        "on-click": "rofi -show combi -combi-modi 'drun,window,run' -modi combi -show-icons",
+        "on-click-right": "~/.config/sway/clipboard-history.sh pick",
+        "tooltip": false
+    },
+    "sway/workspaces": {
+        "format": "{name}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10"
+        },
+        "on-click": "activate",
+        "sort-by-number": true,
+        "show-empty": true,
+        "persistent-workspaces": {}
+    },
+    "custom/weather": {
+        "exec": "$HOME/.config/polybar/weather.sh",
+        "interval": 60,
+        "on-click": "xdg-open https://wttr.in",
+        "tooltip": false
+    },
+    "network": {
+        "format-wifi": "⇡ {bandwidthDownBits} ⇣ {bandwidthUpBits}",
+        "format-ethernet": "⇡ {bandwidthDownBits} ⇣ {bandwidthUpBits}",
+        "format-linked": "󰈁 {ifname}",
+        "format-disconnected": "󰖂 offline",
+        "interval": 2
+    },
+    "cpu": {
+        "format": "󰔛 {usage}%",
+        "interval": 2
+    },
+    "memory": {
+        "format": "󰍛 {percentage}% {used:0.1f}G",
+        "interval": 2
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰖁 muted",
+        "format-icons": {
+            "default": ["󰕾", "󰖀", "󰕾"]
+        },
+        "on-click": "pamixer -t",
+        "scroll-step": 5
+    },
+    "clock": {
+        "format": "{:%d-%m-%Y  %H:%M:%S}",
+        "tooltip": true,
+        "tooltip-format": "<big>{:%Y-%m-%d}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "custom/clipboard": {
+        "exec": "$HOME/.config/polybar/clipboard-preview.sh",
+        "interval": 5,
+        "on-click": "~/.config/sway/clipboard-history.sh pick",
+        "tooltip": false
+    },
+    "custom/power": {
+        "format": " ⏻ ",
+        "on-click": "swaynag -t warning -m 'Power menu?' -B 'Reboot' 'systemctl reboot' -B 'Shutdown' 'systemctl poweroff' -s 'Cancel'",
+        "tooltip": false
+    }
+}

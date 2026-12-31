@@ -1,99 +1,92 @@
-# Personal Linux Dotfiles & i3wm Setup
+# Linux Dotfiles — VVG ONLINE
 
-A highly customized, portable, and secure Linux environment configuration centered around `i3wm`, `Polybar`, and a unified `Orchis-Dark` aesthetic. This repository is designed to be deployed across multiple machines with minimal manual intervention.
+Two self-contained desktop rices, one repo. Each directory is an independent
+[GNU stow](https://www.gnu.org/software/stow/) package you can deploy on its own:
 
-## ✨ Key Features
-
-*   **Dynamic Hardware Detection**: Configuration logic (via external setup scripts) that automatically detects network interfaces, displays, and hardware profiles to ensure seamless setup on different machines.
-*   **Unified Theming**: Implements a consistent dark theme across GTK and Qt applications using the `Orchis-Dark` color scheme.
-*   **Secure Secret Management**: Designed to work with dynamic secret generation (using `openssl`) for Docker services and other sensitive credentials, ensuring no plaintext passwords are committed.
-*   **High Portability**: Includes a `bootstrap.sh` utility to resolve machine-specific absolute paths, specifically addressing limitations in Qt configuration files.
-*   **Modular Status Bar**: A feature-rich `Polybar` setup with custom modules for weather, clipboard management, and system monitoring.
-
-## 🛠 Software Stack
-
-| Category | Software | Notes |
+| Package | Stack | Status |
 | :--- | :--- | :--- |
-| **Window Manager** | `i3wm` | Tiling window manager |
-| **Status Bar** | `Polybar` | Custom modules & shell scripts |
-| **Launcher** | `Rofi` | Application & command launcher |
-| **Theming (Qt)** | `qt5ct` / `qt6ct` | Orchestrates Orchis-Dark for Qt apps |
-| **Editors** | `Zed` / `VS Code` | Modern development environments |
-| **Shell** | `bash` | Customized with optimized `.bashrc` |
+| [`i3wm-x11/`](i3wm-x11/) | i3wm + Polybar + X11 (legacy rice) | Maintained for X11 machines |
+| [`swaywm-wayland/`](swaywm-wayland/) | sway + waybar + Wayland (current rice) | Primary, daily driver |
 
-## 🚀 Installation & Deployment
+## Repository layout
 
-### Prerequisites
-
-Ensure the following packages are installed on your system (see `requirements.txt` for a full list):
-*   `i3-wm`, `polybar`, `rofi`
-*   `qt5ct`, `qt6ct`
-*   `fonts-ibm-plex`, `fonts-eb-garamond`, MesloLGS Nerd Font (AUR/manual)
-*   `python3-pyfiglet`
-*   `stow` (**required** — the installer uses GNU Stow)
-*   `git`
-
-### Step-by-Step Setup
-
-1.  **Clone the repository:**
-    ```bash
-    git clone <your-repo-url> ~/.dotfiles
-    cd ~/.dotfiles
-    ```
-
-2.  **Run the setup** (verifies dependencies, fixes Qt color-scheme paths):
-    ```bash
-    make setup
-    ```
-
-3.  **Install the symlinks** (run setup *before* install so path fixes apply to the repo files directly):
-    ```bash
-    make install
-    ```
-
-4.  **Remove symlinks** (if ever needed):
-    ```bash
-    make clean
-    ```
-
-## 📂 Directory Structure
-
-```text
+```
 .
-├── .bashrc              # Shell environment & aliases
-├── .profile             # Login shell environment (QT_QPA_PLATFORMTHEME etc.)
-├── .Xresources          # X11 resource defaults
-├── .xinitrc / .xprofile # X session startup
-├── .config/             # Application configurations
-│   ├── i3/              # i3wm window manager config
-│   ├── polybar/         # Status bar config & custom modules
-│   │   └── modules/     # Individual Polybar module definitions
-│   ├── qt5ct/           # Qt5 theming (Orchis-Dark)
-│   ├── qt6ct/           # Qt6 theming (Orchis-Dark)
-│   ├── rofi/            # Rofi launcher themes
-│   └── ...              # Other application configs
-├── .local/share/        # Local data (wallpapers)
-├── .pi/                 # Pi agent configuration
-├── scripts/             # Environment management & utility scripts
-│   ├── setup-i3wm.sh    # Main i3wm setup utility (staged installer)
-│   └── toggle-monitor.sh # Monitor layout toggle (machine-specific: DP-4/HDMI-0)
-├── .stow-local-ignore   # Excludes non-dotfiles from stowing
-├── bootstrap.sh         # Dependency check + Qt path fixup utility
-├── Makefile             # Automation for install/setup/clean
-├── requirements.txt     # List of system dependencies
-└── README.md            # Documentation
+├── i3wm-x11/                  # X11 rice: i3wm, polybar, rofi, qt theming, bootstrap
+│   ├── .config/               # i3, polybar, rofi, qt5ct/qt6ct, editors
+│   ├── scripts/               # setup-i3wm.sh, toggle-monitor.sh
+│   ├── bootstrap.sh           # path-portability bootstrap (Qt configs etc.)
+│   └── ...                    # .bashrc, .xinitrc, .Xresources, Makefile, requirements.txt
+├── swaywm-wayland/            # Wayland rice: sway, waybar, dunst, rofi
+│   ├── .config/
+│   │   ├── sway/              # config, clipboard-history.sh, display-setup.sh
+│   │   ├── waybar/            # config, style.css, assets/logo.png (VVG logo chip)
+│   │   ├── dunst/             # dunstrc
+│   │   ├── rofi/              # config.rasi (system solarized theme one-liner)
+│   │   └── polybar/           # weather.sh, clipboard-preview.sh (waybar custom modules call these)
+│   └── _shell-scripts/
+│       └── _swaywm-wayland-setup-utility.sh
+├── README.md
+└── LICENSE
 ```
 
-## 🔍 Technical Implementation Details
+## Deployment
 
-### Qt Theming & The `bootstrap.sh` Necessity
-The `qt5ct` and `qt6ct` configuration files store the `color_scheme_path` as an absolute path. Because these tools do not expand the tilde (`~`) character, the committed files contain the absolute path of the original machine. The `bootstrap.sh` script uses `sed` to dynamically update these paths to match the current user's `$HOME`.
+Each package stows independently from the repo root:
 
-### Polybar Customization
-The Polybar configuration is modular. Custom functionality is achieved through shell scripts located in `.config/polybar/`, including:
-*   `weather.sh`: Fetches real-time weather data.
-*   `clipboard-open.sh`: Integrates clipboard management.
-*   `powermenu.sh`: Provides a clean UI for system power actions.
+```bash
+# Wayland rice (sway + waybar)
+stow swaywm-wayland
 
-## 📜 License
-MIT — see [LICENSE](LICENSE).
+# or the legacy X11 rice
+stow i3wm-x11
+```
+
+`-R` / restow as usual for redeploys. Each package carries its own
+`.stow-local-ignore` so helper scripts and build files are never symlinked
+into `$HOME`.
+
+### Wayland package details
+
+- **sway** — VVG ONLINE dark theme: 2px `#ffdd33` accent border on focused
+  windows, no titlebars; `Mod+Shift+Y` exits via swaynag; media keys bound.
+- **waybar** — polybar-parity layout: logo launcher chip (VVG SVG rendered to
+  PNG, drawn via GTK CSS `background-image` because waybar's Pango markup
+  rejects `<img>`), square workspace tiles, contiguous segment ramp modules
+  (weather → net → cpu → memory → volume → clock → clipboard → power).
+- **rofi** — intentionally pinned to the system solarized theme
+  (`@theme "/usr/share/rofi/themes/solarized.rasi"`). Custom `.rasi` themes
+  fail on rofi 1.7.x (no CSS shorthand such as `border-bottom`, no `rgba()`
+  in some contexts). Do not "improve" it.
+- **Fonts** — `IBM Plex Mono` primary with `MesloLGL Nerd Font Mono` as
+  fallback so nerd-font glyphs (󰔛 󰍛 󰕾) still render.
+- The waybar `network`, `weather` and `clipboard` custom modules shell out to
+  helpers in `.config/polybar/` (`weather.sh`, `clipboard-preview.sh`); keep
+  those two scripts when pruning.
+
+### One-shot setup
+
+`swaywm-wayland/_shell-scripts/_swaywm-wayland-setup-utility.sh` deploys the
+full Wayland rice (packages above plus VVG design tokens) on a fresh Debian
+box:
+
+```bash
+bash _swaywm-wayland-setup-utility.sh          # install + deploy
+bash _swaywm-wayland-setup-utility.sh --remove # undo
+```
+
+The legacy X11 rice has its own bootstrap: `i3wm-x11/bootstrap.sh` and
+`i3wm-x11/scripts/setup-i3wm.sh`.
+
+## Reference environment
+
+- Debian 12 bookworm (upgrade path to 13 trixie documented separately)
+- sway 1.7, waybar (Pango markup, no `<img>`), rofi 1.7.5, dunst 1.9
+- Intel HD 4000 (Ivy Bridge), LVDS-1 1366x768
+
+## Theming source of truth
+
+VVG ONLINE design tokens live in the company docs repo
+(`_vvg-online/_internal/_docs/_ai-instructions-files/_DESIGN.md`):
+accent `#ffdd33`, bg-dark `#0a0a0a`, card `#1a1a1a`, body `#2d3032`,
+`border-radius: 0` everywhere, IBM Plex Mono.

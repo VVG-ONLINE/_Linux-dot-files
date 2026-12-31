@@ -1,0 +1,3 @@
+# Files/dirs in this package that must NOT be stowed into $HOME.
+# Patterns are regexes matched against paths relative to the package root.
+^_shell-scripts$
