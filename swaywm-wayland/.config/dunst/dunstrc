@@ -1,0 +1,43 @@
+# ============================================================
+# VVG ONLINE — Dunst Catppuccin Mocha Theme
+# ============================================================
+
+[global]
+    geometry = 380x5-20+20
+    shrink = true
+    side = "right"
+    offset = 20
+    separator_height = 2
+    padding = 12
+    horizontal_padding = 12
+    frame_width = 1
+    frame_color = "#585b70"
+    font = IBM Plex Mono 10
+    line_height = 0
+    indicate_hidden = yes
+    show_age_threshold = 60
+    word_wrap = false
+    close_button = true
+    idle_threshold = 120
+    history_length = 20
+    dnd = true
+    stacking = "lower"
+    dmenu = /usr/bin/rofi -dmenu -i -p dunst:
+
+[urgency_low]
+    background = "#1e1e2e"
+    foreground = "#a6adc8"
+    border = "#585b70"
+    timeout = 4
+
+[urgency_normal]
+    background = "#1e1e2e"
+    foreground = "#cdd6f4"
+    border = "#cba6f7"
+    timeout = 8
+
+[urgency_critical]
+    background = "#1e1e2e"
+    foreground = "#f38ba8"
+    border = "#f38ba8"
+    timeout = 0

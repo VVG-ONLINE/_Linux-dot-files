@@ -1,0 +1,130 @@
+/* ============================================================
+   VVG ONLINE — Waybar (polybar parity: Terminal-Core)
+   Palette per ~/.config/polybar/colors.ini:
+     background #0b0d10, foreground #d8b273 (amber/tan mono text)
+     primary    #ffdd33, disabled #6b7280, alert #A54242
+     segment ramp seg-1..seg-9 (light->dark, left->right)
+   Contiguous dark segments, zero spacing, radius 0.
+   Font: MesloLGL Nerd Font Mono (10pt ≈ 13px).
+   ============================================================ */
+
+* {
+    font-family: "IBM Plex Mono", "MesloLGL Nerd Font Mono", monospace;
+    font-size: 13px;
+    border-radius: 0px;
+    min-height: 0;
+}
+
+/* --- Bar --- */
+window#waybar {
+    background: #0b0d10;
+    color: #d8b273;
+    border-bottom: none;
+}
+
+/* --- Launcher (VVG logo chip) --- */
+#custom-launcher {
+    background-color: #ffdd33;
+    background-image: url("/home/vvgonsony/.config/waybar/assets/logo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22px;
+    min-width: 32px;
+    padding: 0;
+}
+
+#custom-launcher:hover {
+    background-color: #e6c62e;
+}
+
+/* --- Workspaces --- */
+#workspaces {
+    background: #0b0d10;
+    padding: 0;
+}
+
+#workspaces button {
+    padding: 0;
+    min-width: 32px;
+    color: #6b7280;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button.visible,
+#workspaces button.occupied {
+    color: #d8b273;
+}
+
+#workspaces button.active {
+    color: #d8b273;
+    background: #2a303c;
+    border-bottom: 2px solid #ffdd33;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background: #A54242;
+}
+
+/* --- Right-side contiguous segments (light -> dark ramp) --- */
+#custom-weather {
+    background: #2a303c;
+    color: #d8b273;
+    padding: 0 10px;
+}
+
+#network {
+    background: #272d37;
+    color: #d8b273;
+    padding: 0 10px;
+}
+
+#network.disconnected {
+    color: #6b7280;
+}
+
+#cpu {
+    background: #242a33;
+    color: #d8b273;
+    padding: 0 10px;
+}
+
+#memory {
+    background: #20262e;
+    color: #d8b273;
+    padding: 0 10px;
+}
+
+#pulseaudio {
+    background: #1d222a;
+    color: #d8b273;
+    padding: 0 10px;
+}
+
+#pulseaudio.muted {
+    color: #6b7280;
+}
+
+#clock {
+    background: #171b21;
+    color: #d8b273;
+    padding: 0 10px;
+}
+
+#custom-clipboard {
+    background: #13161c;
+    color: #d8b273;
+    padding: 0 10px;
+}
+
+#custom-power {
+    background: #0f1216;
+    color: #d8b273;
+    padding: 0 10px;
+}
+
+#custom-power:hover {
+    color: #ffdd33;
+}
