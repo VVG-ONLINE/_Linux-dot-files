@@ -79,8 +79,17 @@ bindsym $mod+Shift+8 move container to workspace number 8
 bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 
+# Workspace auto-assignment
+assign [app_id="zen"] workspace 1
+assign [app_id="zed"] workspace 2
+
 bindsym $mod+Shift+Left workspace previous
 bindsym $mod+Shift+Right workspace next
+
+# ============================================================
+# Screen Lock
+# ============================================================
+bindsym $mod+l exec swaylock
 
 # ============================================================
 # Reload / Restart / Exit
