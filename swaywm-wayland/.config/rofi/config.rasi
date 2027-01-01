@@ -63,6 +63,7 @@ element.normal.normal {
 element.normal.selected {
     background-color: #e6c200;
     color: #000000;
+    text-color: #000000;
 }
 
 element.active.normal {
