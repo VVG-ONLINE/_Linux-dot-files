@@ -1,1 +1,87 @@
-@theme "/usr/share/rofi/themes/solarized.rasi"
+/* ============================================================
+   VVG ONLINE — Rofi Terminal-Core Theme
+   Palette: Waybar-compatible amber/tan on dark surfaces
+   ============================================================ */
+
+* {
+    font: "IBM Plex Mono 10";
+    background: #0b0d10;
+    foreground: #d8b273;
+    selected: #e6c200;
+    active: #ffdd33;
+    urgent: #A54242;
+    lightbg: #0b0d10;
+    lightfg: #d8b273;
+    blue: #e6c200;
+    red: #A54242;
+    normal-background: #0b0d10;
+    normal-foreground: #d8b273;
+    selected-normal-background: #e6c200;
+    selected-normal-foreground: #000000;
+    active-background: #0b0d10;
+    active-foreground: #ffdd33;
+    urgent-background: #0b0d10;
+    urgent-foreground: #A54242;
+    alternate-normal-background: #0b0d10;
+    alternate-normal-foreground: #d8b273;
+    alternate-active-background: #0b0d10;
+    alternate-active-foreground: #ffdd33;
+    alternate-urgent-background: #0b0d10;
+    alternate-urgent-foreground: #A54242;
+    selected-active-background: #e6c200;
+    selected-active-foreground: #000000;
+    selected-urgent-background: #A54242;
+    selected-urgent-foreground: #000000;
+    separatorcolor: #e6c200;
+}
+
+window {
+    border: 2;
+    border-color: #e6c200;
+    background-color: #0b0d10;
+    border-radius: 0px;
+}
+
+main-window {
+    background-color: rgba(11, 13, 16, 0.95);
+}
+
+listview {
+    border: none;
+    background-color: transparent;
+}
+
+element {
+    border: none;
+    padding: 4px 12px;
+}
+
+element.normal.normal {
+    color: #d8b273;
+}
+
+element.normal.selected {
+    background-color: #e6c200;
+    color: #000000;
+}
+
+element.active.normal {
+    background-color: rgba(255, 221, 51, 0.15);
+    color: #ffdd33;
+}
+
+inputbar {
+    padding: 6px 12px;
+    color: #e6c200;
+    background-color: #171b21;
+    border: none;
+}
+
+textbox-prompt {
+    color: #e6c200;
+    font-weight: bold;
+}
+
+entry {
+    color: #d8b273;
+}
