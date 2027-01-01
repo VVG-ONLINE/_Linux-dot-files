@@ -1,0 +1,144 @@
+/* ============================================================
+   VVG ONLINE — Rofi Terminal-Core Dark Theme (v3: dark & contrast-safe)
+   Palette: Waybar-compatible amber/tan on dark surfaces
+   ============================================================ */
+
+* {
+    font: "IBM Plex Mono 10";
+
+    /* Core colors */
+    background: #0b0d10;
+    foreground: #d8b273;
+    selected:   #e6c200;
+    active:     #ffdd33;
+    urgent:     #e06c6c;
+
+    /* Override rofi's internal theme variables */
+    lightbg:    #0b0d10;
+    lightfg:    #d8b273;
+    blue:       #ffdd33;
+    red:        #A54242;
+
+    /* Internal theme color references */
+    normal-background:            #0b0d10;
+    normal-foreground:            #d8b273;
+    alternate-normal-background:  #0e1116;
+    alternate-normal-foreground:  #d8b273;
+    selected-normal-background:   #e6c200;
+    selected-normal-foreground:   #0b0d10;
+
+    active-background:            #0b0d10;
+    active-foreground:            #ffdd33;
+    alternate-active-background:  #0e1116;
+    alternate-active-foreground:  #ffdd33;
+    selected-active-background:   #e6c200;
+    selected-active-foreground:   #0b0d10;
+
+    urgent-background:            #0b0d10;
+    urgent-foreground:            #e06c6c;
+    alternate-urgent-background:  #0e1116;
+    alternate-urgent-foreground:  #e06c6c;
+    selected-urgent-background:   #A54242;
+    selected-urgent-foreground:   #f5f2eb;
+
+    separatorcolor: #e6c200;
+}
+
+window {
+    border: 1px;
+    border-color: #e6c200;
+    background-color: #0b0d10;
+    border-radius: 0px;
+}
+
+mainbox {
+    background-color: rgba(11, 13, 16, 0.96);
+    border-radius: 0px;
+    spacing: 0px;
+}
+
+message {
+    border: none;
+    background-color: transparent;
+    padding: 4px 12px;
+}
+
+textbox {
+    text-color: #ffdd33;
+    background-color: transparent;
+    font: "IBM Plex Mono Bold 10";
+}
+
+listview {
+    border: none;
+    background-color: transparent;
+    lines: 10;
+    scrollbar: false;
+}
+
+element {
+    border: none;
+    border-radius: 0px;
+    padding: 4px 12px;
+    background-color: transparent;
+    text-color: #d8b273;
+}
+
+element.normal.normal {
+    background-color: transparent;
+    text-color: #d8b273;
+}
+
+element.alternate.normal {
+    background-color: rgba(23, 27, 33, 0.55);
+    text-color: #d8b273;
+}
+
+element.normal.active,
+element.alternate.active {
+    background-color: rgba(255, 221, 51, 0.12);
+    text-color: #ffdd33;
+}
+
+element.normal.urgent,
+element.alternate.urgent {
+    background-color: rgba(165, 66, 66, 0.22);
+    text-color: #e06c6c;
+}
+
+element.selected.normal,
+element.selected.active {
+    background-color: #e6c200;
+    text-color: #0b0d10;
+}
+
+element.selected.urgent {
+    background-color: #A54242;
+    text-color: #f5f2eb;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}
+
+inputbar {
+    padding: 6px 12px;
+    background-color: #171b21;
+    text-color: #e6c200;
+    border: none;
+    border-radius: 0px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: #e6c200;
+    background-color: transparent;
+    font: "IBM Plex Mono Bold 10";
+    margin: 0px 8px 0px 0px;
+}
+
+entry {
+    text-color: #d8b273;
+    background-color: transparent;
+}

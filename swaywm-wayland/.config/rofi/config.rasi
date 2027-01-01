@@ -1,88 +1,65 @@
 /* ============================================================
-   VVG ONLINE — Rofi Terminal-Core Theme
+   VVG ONLINE — Rofi Terminal-Core Theme (v3: streamlined)
    Palette: Waybar-compatible amber/tan on dark surfaces
    ============================================================ */
 
 * {
-    font: "IBM Plex Mono 10";
-    background: #0b0d10;
-    foreground: #d8b273;
-    selected: #e6c200;
-    active: #ffdd33;
-    urgent: #A54242;
-    lightbg: #0b0d10;
-    lightfg: #d8b273;
-    blue: #e6c200;
-    red: #A54242;
-    normal-background: #0b0d10;
-    normal-foreground: #d8b273;
-    selected-normal-background: #e6c200;
-    selected-normal-foreground: #000000;
-    active-background: #0b0d10;
-    active-foreground: #ffdd33;
-    urgent-background: #0b0d10;
-    urgent-foreground: #A54242;
-    alternate-normal-background: #0b0d10;
-    alternate-normal-foreground: #d8b273;
-    alternate-active-background: #0b0d10;
-    alternate-active-foreground: #ffdd33;
-    alternate-urgent-background: #0b0d10;
-    alternate-urgent-foreground: #A54242;
-    selected-active-background: #e6c200;
-    selected-active-foreground: #000000;
-    selected-urgent-background: #A54242;
-    selected-urgent-foreground: #000000;
-    separatorcolor: #e6c200;
+    /* Lightened urgent color for ~5.8:1 contrast on #0b0d10 */
+    urgent:            #e06c6c;
+    urgent-foreground: #e06c6c;
+    alternate-urgent-foreground: #e06c6c;
+    selected-urgent-background:  #A54242;
+    selected-urgent-foreground:  #0b0d10;
 }
 
-window {
-    border: 2;
-    border-color: #e6c200;
-    background-color: #0b0d10;
+mainbox {
+    background-color: rgba(11, 13, 16, 0.95);
     border-radius: 0px;
 }
 
-main-window {
-    background-color: rgba(11, 13, 16, 0.95);
-}
-
-listview {
-    border: none;
-    background-color: transparent;
+textbox {
+    text-color: #ffdd33;
+    font: "IBM Plex Mono Bold 10";
 }
 
 element {
     border: none;
+    border-radius: 0px;
     padding: 4px 12px;
+    text-color: #d8b273;
 }
 
-element.normal.normal {
-    color: #d8b273;
-}
-
-element.normal.selected {
+element.selected.normal,
+element.selected.active {
     background-color: #e6c200;
-    color: #000000;
     text-color: #000000;
 }
 
-element.active.normal {
-    background-color: rgba(255, 221, 51, 0.15);
-    color: #ffdd33;
+element.normal.active {
+    background-color: rgba(255, 221, 51, 0.12);
+    text-color: #ffdd33;
 }
 
-inputbar {
-    padding: 6px 12px;
-    color: #e6c200;
-    background-color: #171b21;
-    border: none;
+element.normal.urgent {
+    background-color: rgba(165, 66, 66, 0.2);
+    text-color: #e06c6c;
 }
 
-textbox-prompt {
-    color: #e6c200;
-    font-weight: bold;
+element.selected.urgent {
+    background-color: #A54242;
+    text-color: #0b0d10;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}
+
+prompt {
+    text-color: #e6c200;
+    font: "IBM Plex Mono Bold 10";
 }
 
 entry {
-    color: #d8b273;
+    text-color: #d8b273;
 }
