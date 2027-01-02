@@ -69,8 +69,8 @@ FONTS_DIR="$HOME/.local/share/fonts"
 #    eb-garamond-fonts.
 # ────────────────────────────────────────────────────────────────────────────
 
-APT_PKGS="xserver-xorg xwayland i3-wm sway alacritty rofi polybar waybar picom xfce4-clipman wl-clipboard dunst xsettingsd jq xclip i3lock unzip"
-DNF_PKGS="xorg-x11-server-Xorg i3 sway alacritty rofi polybar waybar picom xfce4-clipman-plugin wl-clipboard dunst xsettingsd jq xclip i3lock unzip"
+APT_PKGS="xserver-xorg xwayland i3-wm sway alacritty rofi polybar waybar picom xfce4-clipman wl-clipboard dunst xsettingsd jq xclip i3lock unzip imv"
+DNF_PKGS="xorg-x11-server-Xorg i3 sway alacritty rofi polybar waybar picom xfce4-clipman-plugin wl-clipboard dunst xsettingsd jq xclip i3lock unzip imv"
 APT_FONT_PKGS="fonts-ibm-plex fonts-ebgaramond"
 DNF_FONT_PKGS="ibm-plex-mono-fonts ibm-plex-sans-fonts eb-garamond-fonts"
 
